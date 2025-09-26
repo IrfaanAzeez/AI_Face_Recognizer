@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Face Recognizer</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <!-- TensorFlow.js (compatible with @vladmandic/face-api) -->
+  <script defer src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@3.21.0/dist/tf.min.js"></script>
+  <!-- @vladmandic/face-api build -->
+  <script defer src="https://cdn.jsdelivr.net/npm/@vladmandic/face-api/dist/face-api.min.js"></script>
+  <script defer src="js/app.js"></script>
+</head>
+<body>
+  <header class="app-header">
+    <h1>AI Face Recognizer</h1>
+    <p class="subtitle">Analyze age range, expressions, and mood in real-time or from an image</p>
+  </header>
+
+  <main class="container">
+    <section class="panel inputs">
+      <h2>Inputs</h2>
+      <div class="input-row">
+        <div class="card">
+          <h3>Webcam</h3>
+          <div class="media-wrap">
+            <video id="video" autoplay muted playsinline></video>
+            <canvas id="overlay"></canvas>
+            <div id="hud" class="hud"></div>
+          </div>
+          <div class="controls">
+            <button id="startCamBtn" class="btn primary">Start Webcam</button>
+            <button id="stopCamBtn" class="btn" disabled>Stop Webcam</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Upload Image</h3>
+          <div class="uploader">
+            <input type="file" id="imageUpload" accept="image/*" />
+          </div>
+          <img id="inputImage" alt="" />
+        </div>
+      </div>
+      <div class="note">
+        Tip: Good lighting and a clear frontal face improve accuracy. For age, results are provided as a range.
+      </div>
+    </section>
+
+    
+  </main>
+
+  <footer class="app-footer">
+    <span>Powered by face-api.js • OpenCV-like concepts • Ekman’s emotions</span>
+  </footer>
+</body>
+</html>
